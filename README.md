@@ -1,5 +1,5 @@
-<p align="center"><img src="docs/assets/banner.png" alt="lisfy-sql: Parse SQL statements into Python objects, with an interactive REPL" width="880"></p>
-<p align="center"><strong>Parse SQL statements into Python objects, with an interactive REPL</strong></p>
+<p align="center"><img src="docs/assets/banner.png" alt="lisfy-sql: A work-in-progress SQL reader with a REPL, not yet a real parser" width="880"></p>
+<p align="center"><strong>A work-in-progress SQL reader with a REPL, not yet a real parser</strong></p>
 <p align="center"><a href="https://github.com/conao3/python-lisfy-sql/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-lisfy-sql?style=flat" alt="GitHub stars"></a></p>
 <p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 <h1>lisfy-sql</h1>
