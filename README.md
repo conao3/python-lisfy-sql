@@ -4,27 +4,26 @@
 <p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 <h1>lisfy-sql</h1>
 
-A SQL parser for Python with an interactive REPL interface.
+lisfy-sql inspects the first significant token of SQL text. It recognizes
+`SELECT`, `INSERT`, `UPDATE`, `DELETE`, and `CREATE` case-insensitively and
+reports other opening tokens as `UNKNOWN`. It skips leading whitespace,
+`--` line comments, and non-nested `/* … */` block comments.
 
-## Overview
-
-lisfy-sql parses SQL statements into structured Python objects using a streaming tokenizer approach. It supports common SQL statement types including SELECT, INSERT, UPDATE, DELETE, and CREATE.
-
-## Requirements
-
-- Python 3.11 or higher
+It does not check the rest of the statement for validity, split multiple
+statements, build a syntax tree, or connect to a database. For example, both
+`SELECT` by itself and `SELECT(1)` are classified as `SELECT`.
 
 ## Installation
+
+Requires Python 3.11 or later.
 
 ```bash
 pip install lisfy-sql
 ```
 
-Or install from source using Poetry:
+To install from a checkout with Poetry:
 
 ```bash
-git clone https://github.com/conao3/python-lisfy-sql.git
-cd python-lisfy-sql
 poetry install
 ```
 
@@ -32,40 +31,52 @@ poetry install
 
 ### Interactive REPL
 
-Start the interactive SQL parser:
+Run `lisfy-sql` (or `python -m lisfy_sql`) to inspect one line at a time:
+
+```text
+lisfy-sql> SELECT 1
+type_=<StatementEnum.SELECT: 1>
+lisfy-sql> EXPLAIN SELECT 1
+type_=<StatementEnum.UNKNOWN: 5>
+```
+
+Blank and comment-only lines produce no result. An unterminated leading
+block comment prints an error and leaves the prompt running. Press Ctrl-D
+(EOF) or Ctrl-C to exit.
+
+### One-shot inspection
 
 ```bash
-lisfy-sql
+lisfy-sql --statement '/* note */ SELECT(1)'
 ```
 
-This opens a REPL where you can enter SQL statements:
+This prints the same result as the REPL, without a prompt. Quote the SQL as
+one argument. If it begins with a hyphen, use `--statement='…'`.
 
-```
-lisfy-sql> SELECT * FROM users
-```
-
-### Programmatic Usage
+### Python API
 
 ```python
 from lisfy_sql import rep
+from lisfy_sql.types import StatementEnum
 
-# Parse and evaluate a SQL statement
-result = rep.rep("SELECT * FROM users")
-print(result)
+statement = rep.read("  select(1)")
+assert statement is not None
+assert statement.type_ is StatementEnum.SELECT
+
+print(rep.rep("CREATE TABLE examples (value INT)"))
 ```
+
+`rep.read()` returns a `Statement` or `None` for blank or comment-only input.
+`rep.rep()` returns its display string, or an empty string if there is no
+result. An unterminated leading block comment raises `ValueError`.
 
 ## Development
 
-Install development dependencies:
+After `poetry install`, run the offline test suite and type checker:
 
 ```bash
-poetry install
-```
-
-Run type checking:
-
-```bash
-mypy src/
+poetry run python -m unittest discover -s tests
+poetry run mypy src tests
 ```
 
 ## License

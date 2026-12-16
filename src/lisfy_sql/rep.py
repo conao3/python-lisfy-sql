@@ -1,22 +1,23 @@
-from typing import Optional
-import more_itertools
+from more_itertools import peekable
 
-from . import reader
-from . import types
+from . import reader, types
 
 
-def read(x: str) -> Optional[types.Statement]:
-    stream = more_itertools.peekable(x)
-    return reader.read(stream)
+def read(x: str) -> types.Statement | None:
+    try:
+        return reader.read(peekable(x))
+    except EOFError:
+        return None
 
 
-def eval(x: Optional[types.Statement]) -> Optional[types.Statement]:
+def eval(x: types.Statement | None) -> types.Statement | None:
     return x
 
 
-def print(x: Optional[types.Statement]) -> str:
+def print(x: types.Statement | None) -> str:
     return str(x)
 
 
 def rep(x: str) -> str:
-    return print(eval(read(x)))
+    result = eval(read(x))
+    return "" if result is None else print(result)

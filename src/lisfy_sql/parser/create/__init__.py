@@ -1,13 +1,13 @@
-from typing import Optional
+from more_itertools import peekable
 
-import more_itertools
 from ... import types
 
 
 def read(
-    input_stream: more_itertools.peekable,
+    input_stream: peekable[str],
     eof_error_p: bool = True,
-    eof_value: Optional[str] = None,
+    eof_value: str | None = None,
     recursive_p: bool = False,
 ) -> types.Statement:
-    return types.Statement()
+    """Return the CREATE kind after the caller consumes the opening keyword."""
+    return types.Statement(type_=types.StatementEnum.CREATE)

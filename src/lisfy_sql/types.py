@@ -1,4 +1,5 @@
 import enum
+
 import pydantic
 
 
@@ -8,6 +9,7 @@ class StatementEnum(enum.Enum):
     UPDATE = enum.auto()
     DELETE = enum.auto()
     UNKNOWN = enum.auto()
+    CREATE = enum.auto()
 
 
 class Statement(pydantic.BaseModel):
